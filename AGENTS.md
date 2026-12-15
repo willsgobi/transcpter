@@ -3,10 +3,11 @@
 ## Objetivo e escopo
 
 Aplicativo Windows local para gravação explícita de microfone e áudio do sistema.
-A Fase 1 entrega exclusivamente descoberta de dispositivos, captura WASAPI em
-fluxos independentes, iniciar/pausar/retomar/parar, interface WPF e testes.
+A Fase 1 entrega descoberta, captura WASAPI independente e controles de gravação.
+A Fase 2 adiciona biblioteca local de sessões com SQLite/EF Core, importação dos
+manifestos existentes, identificação de sessões incompletas e retenção manual.
 Consulte `docs/architecture.md`, `docs/roadmap.md` e `docs/validation.md`.
-Não adicionar transcrição, banco, diarização, modelos ou exportação nesta fase.
+Não adicionar transcrição, diarização, modelos ou exportação nesta fase.
 
 ## Convenções e arquitetura
 
@@ -42,6 +43,11 @@ Não adicionar transcrição, banco, diarização, modelos ou exportação nesta
   processos executados pela mesma conta. Não versionar gravações ou segredos.
 - Preservar arquivos parciais em falhas e indicar sessão incompleta. Nunca
   retomar automaticamente após falhas ou reinício.
+- Biblioteca: preservar manifestos originais na importação; validar GUIDs e nomes
+  de arquivos; não seguir links/reparse points de pastas de sessão. Confirmar
+  remoção e exclusão definitiva; nunca aplicar expiração automática.
+- Migrar o catálogo somente com backup quando já existir banco. Nunca usar
+  EnsureCreated junto às migrações. Áudio permanece fora do SQLite.
 
 ## Dependências
 
@@ -79,6 +85,8 @@ Não adicionar transcrição, banco, diarização, modelos ou exportação nesta
 ## Git
 
 - Preservar alterações existentes; não fazer mudanças alheias ao escopo.
-- Nunca fazer commit ou push automaticamente. Sugerir Conventional Commit.
+- Para novas entregas, criar branch a partir de main atualizada e abrir PR,
+  conforme autorização do usuário. Commit/push pertencem a esse fluxo autorizado;
+  não fazer merge automaticamente. Usar Conventional Commit.
 - Antes de excluir uma branch remota correspondente a uma branch local,
   solicitar confirmação explícita.

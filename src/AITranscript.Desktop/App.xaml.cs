@@ -17,9 +17,12 @@ public partial class App : System.Windows.Application
             "AITranscript", "Recordings");
         services.AddSingleton<IAudioDeviceDiscovery, WasapiDeviceDiscovery>();
         services.AddSingleton<IAudioCaptureFactory, WasapiAudioCaptureFactory>();
-        services.AddSingleton<IRecordingStore>(new JsonRecordingStore(root));
+        services.AddSingleton(new SqliteRecordingStore(root));
+        services.AddSingleton<IRecordingStore>(provider => provider.GetRequiredService<SqliteRecordingStore>());
+        services.AddSingleton<IRecordingLibrary>(provider => provider.GetRequiredService<SqliteRecordingStore>());
         services.AddSingleton<RecordingController>();
         services.AddSingleton<MainViewModel>();
+        services.AddSingleton<SessionLibraryViewModel>();
         services.AddSingleton<MainWindow>();
         _services = services.BuildServiceProvider(new ServiceProviderOptions
         {
