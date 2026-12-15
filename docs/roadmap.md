@@ -1,7 +1,7 @@
 # Roadmap incremental
 
 Cada fase deve produzir uma versão utilizável e passar pelos critérios de
-aceite antes da próxima. Somente a Fase 1 pertence à implementação atual.
+aceite antes da próxima. A entrega atual implementa a Fase 2, sem iniciar a Fase 3.
 
 ## Fase 1 — Fundação e gravação local
 
@@ -39,6 +39,13 @@ detecção de sessões incompletas. Planejar importação dos manifestos da Fase
 Aceite: migrações reversíveis ou com backup definido; testes com SQLite real
 temporário; dados antigos preservados; exclusão explícita e recuperação sem
 reiniciar captura. Sem inferência nesta fase.
+
+Implementação: catálogo EF Core/SQLite, importação de manifestos, abertura de
+metadados, detecção de incompletude, lixeira/restauração e exclusão confirmada.
+A retenção é manual, sem expiração. Restore bloqueado, build Release, 39 testes,
+formatação e auditoria transitiva foram aprovados pelo agente, incluindo SQLite
+real e a versão nativa corrigida. A homologação visual e de hardware permanece
+pendente; os resultados constam em [validation.md](validation.md).
 
 ## Fase 3 — Transcrição offline com Whisper.net
 

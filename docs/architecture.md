@@ -2,9 +2,9 @@
 
 ## Escopo implementado
 
-A Fase 1 é a base de gravação Windows. Os dez itens iniciais são tratados como
-uma única entrega: regras, arquitetura, roadmap, solução, DI/MVVM, descoberta,
-captura, transições, interface e testes. Não há inferência ou persistência SQLite.
+A Fase 1 é a base de gravação Windows. A Fase 2 adiciona catálogo SQLite/EF Core,
+importação, abertura e retenção manual de sessões. Não há inferência. As decisões
+de persistência, backup e recuperação estão em [session-library.md](session-library.md).
 
 ## Projetos e dependências
 
@@ -22,8 +22,8 @@ flowchart LR
 | --- | --- |
 | AITranscript.Domain | Dados de sessão, segmentos, dispositivos, origens e estados; sem pacotes externos |
 | AITranscript.Application | RecordingController, transições serializadas, coordenação das duas origens; contratos de captura, descoberta e armazenamento |
-| AITranscript.Infrastructure | Descoberta WASAPI, captura independente por origem, gravação WAV e manifesto JSON |
-| AITranscript.Desktop | WPF, MainViewModel, comandos assíncronos, seleção de dispositivos e composição DI |
+| AITranscript.Infrastructure | WASAPI, WAVs, manifestos JSON e catálogo EF Core/SQLite com migração e backup |
+| AITranscript.Desktop | WPF, MainViewModel e SessionLibraryViewModel, controles, biblioteca e composição DI |
 | AITranscript.Tests | Contratos de gravação com hardware simulado, manifesto real temporário e comportamento da ViewModel |
 
 As referências apontam para dentro. WPF e NAudio não aparecem no Domain ou

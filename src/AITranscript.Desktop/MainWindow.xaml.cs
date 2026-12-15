@@ -7,14 +7,17 @@ namespace AITranscript.Desktop;
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
+    private readonly SessionLibraryViewModel _library;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool _closing;
     private bool _allowClose;
 
-    public MainWindow(MainViewModel viewModel)
+    public MainWindow(MainViewModel viewModel, SessionLibraryViewModel library)
     {
         InitializeComponent();
         _viewModel = viewModel;
+        _library = library;
+        LibraryPanel.DataContext = library;
         DataContext = viewModel;
         _timer.Tick += (_, _) => _viewModel.RefreshElapsed();
     }
@@ -22,6 +25,9 @@ public partial class MainWindow : Window
     private async void OnLoaded(object sender, RoutedEventArgs args)
     {
         _timer.Start();
+        await _library.RefreshCommand.ExecuteAsync(null);
+        if (!_library.IsReady)
+            MainTabs.SelectedIndex = 1;
         await _viewModel.RefreshDevicesCommand.ExecuteAsync(null);
     }
 
@@ -36,6 +42,7 @@ public partial class MainWindow : Window
         IsEnabled = false;
         _timer.Stop();
         await _viewModel.ShutdownAsync();
+        _library.Dispose();
         _allowClose = true;
         Close();
     }

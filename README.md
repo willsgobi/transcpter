@@ -1,8 +1,9 @@
 # AITranscript
 
 Aplicativo Windows para capturar microfone e áudio do sistema localmente, com
-interface WPF e .NET 10. A **Fase 1** entrega o fluxo de gravação. Transcrição,
-diarização, banco de dados, resumos e exportação pertencem ao roadmap.
+interface WPF e .NET 10. A **Fase 1** entrega o fluxo de gravação; a **Fase 2**
+adiciona a biblioteca local de sessões com SQLite/EF Core. Transcrição,
+diarização, resumos e exportação pertencem ao roadmap.
 
 ## Executar
 
@@ -53,6 +54,26 @@ segredos, telemetria, analytics, uploads, clientes HTTP ou downloads de modelos.
 
 ## Validar
 
+A aba **Biblioteca** lista sessões locais e importa os manifestos da Fase 1 sem
+alterar os arquivos originais. **Abrir sessão** mostra os segmentos e arquivos
+ausentes, sem iniciar captura. Sessões sem encerramento são apresentadas como
+interrompidas; seus WAVs não são reparados nem retomados automaticamente.
+
+A retenção é manual. **Mover para lixeira** exige confirmação e preserva os WAVs;
+na lixeira, **Restaurar** recupera a pasta. **Excluir definitivamente** exige outra
+confirmação e remove os arquivos da sessão e sua entrada no catálogo. Não há
+expiração ou limpeza automática. Backups do catálogo podem preservar metadados.
+
+O banco `library.db`, a pasta `.trash`, os backups `.backups` e o bloqueio
+`.library.lock` ficam na raiz de Recordings. Uma única instância pode gerenciar
+essa biblioteca. A aplicação cria backup de um banco existente antes de migrá-lo.
+O áudio continua fora do banco e não é criptografado pela aplicação.
+
+Na Fase 2, o primeiro restore também baixa o EF Core SQLite e o runtime nativo
+fixado em versão corrigida. Restore bloqueado, build Release, 39 testes,
+formatação e auditoria transitiva passaram na validação do agente. A homologação
+visual e de hardware permanece pendente; veja [docs/validation.md](docs/validation.md).
+
 ```powershell
 dotnet restore AITranscript.slnx --locked-mode
 dotnet build AITranscript.slnx -c Release --no-restore
@@ -72,3 +93,4 @@ O roteiro de hardware e as limitações conhecidas estão em
 - [Roadmap incremental](docs/roadmap.md)
 - [Validação e testes manuais](docs/validation.md)
 - [Dependências e fontes consultadas](docs/dependencies.md)
+- [Biblioteca de sessões, migrações e recuperação](docs/session-library.md)

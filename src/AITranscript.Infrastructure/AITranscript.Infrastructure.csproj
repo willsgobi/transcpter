@@ -5,5 +5,8 @@
   <ItemGroup>
     <ProjectReference Include="../AITranscript.Application/AITranscript.Application.csproj" />
     <PackageReference Include="NAudio.Wasapi" Version="[2.2.1]" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="[10.0.0]" />
+    <!-- Override the vulnerable native 2.1.11 asset while keeping the EF provider's managed binding. -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="[3.53.3]" />
   </ItemGroup>
 </Project>

@@ -1,4 +1,47 @@
-# Validação da Fase 1
+# Validação do AITranscript
+
+## Entrega atual — Fase 2
+
+Validação executada pelo agente em 14/12/2026, em Windows x64, SDK .NET
+10.0.302 e runtime .NET 10.0.10. Nenhum dispositivo ou fluxo de áudio foi aberto.
+
+Branch: `feat/phase-2-session-library`, criada a partir de `main` no commit
+`83e6dc57286952ae3bb0e4c273dce3650ab80312`, também observado em `origin/main`.
+As referências remotas foram atualizadas antes da publicação.
+
+| Verificação da Fase 2 | Resultado observado |
+| --- | --- |
+| Revisão de fluxo e segurança | Migração com backup, importação preservando JSON/WAV, paths limitados a GUID/nomes simples, lixeira/restauração e bloqueio de sessão ativa implementados |
+| Restore bloqueado | Aprovado nos cinco projetos com `dotnet restore AITranscript.slnx --locked-mode` |
+| Build Release | Aprovado nos cinco projetos, zero avisos e zero erros |
+| Testes xUnit | 39 aprovados, zero falhas e zero ignorados; duração reportada de 2 s. Incluem 15 casos SQLite real e 4 casos de ViewModel da Fase 2, sem acesso a hardware |
+| Formatação e análise da solução | `dotnet format AITranscript.slnx --verify-no-changes --no-restore` aprovado |
+| Auditoria transitiva | Nenhum pacote vulnerável identificado nos cinco projetos pela fonte nuget.org. Mantido override exato SQLitePCLRaw.lib.e_sqlite3 3.53.3; teste confirmou a versão nativa carregada |
+| Licenças das novas dependências | Metadados dos pacotes restaurados revisados: Microsoft MIT, bindings SQLitePCLRaw Apache-2.0 e SQLite nativo em domínio público; detalhes em dependencies.md |
+| Git diff --check | Aprovado; apenas aviso de conversão LF/CRLF pelo Git |
+| Verificação visual/hardware | Não realizada; nenhum áudio real capturado |
+
+Os resultados da Fase 1 abaixo são históricos. Os bloqueios anteriores de execução,
+formatação e auditoria foram resolvidos nesta execução com autorização para operar
+fora do sandbox. A validação automatizada da Fase 2 está concluída; a homologação
+visual e de hardware continua pendente e não é substituída pelos testes simulados.
+
+Roteiro adicional de aceitação:
+
+1. Preservar uma cópia de sessões de teste da Fase 1; abrir a biblioteca e conferir
+   importação idempotente, ordem por horário e bytes dos WAVs/manifestos inalterados.
+2. Abrir uma sessão sem StoppedAt e outra com WAV ausente; verificar aviso de
+   incompletude, sem reparo de arquivos ou captura automática.
+3. Solicitar exclusão e cancelar; nada deve mudar. Confirmar mover para lixeira,
+   reiniciar o aplicativo e restaurar; os dois WAVs devem conservar seus bytes.
+4. Na lixeira, confirmar exclusão definitiva de uma sessão de teste. As outras
+   sessões permanecem intactas. Backups do catálogo podem manter metadados.
+5. Tentar gerir a biblioteca enquanto grava ou pausa; os comandos ficam
+   indisponíveis. Uma segunda instância não deve adquirir o mesmo catálogo.
+6. Usar banco de teste existente, conferir backup antes da migração e as
+   migrações aplicadas. Nunca testar exclusão definitiva sobre dados privados.
+
+## Histórico — Fase 1
 
 ## Resultados desta execução
 
@@ -110,6 +153,6 @@ automaticamente.
 - Queda forçada do processo pode deixar cabeçalhos WAV incompletos. Preservação
   do arquivo não implica recuperabilidade garantida; reparo pertence a outra fase.
 - Arquivos locais não são criptografados pela aplicação. Não existem segredos
-  armazenados. Políticas de retenção e biblioteca de sessões são fases futuras.
-- Auditoria efetiva, análise de formatação da solução e homologação visual/de
-  hardware permanecem pendentes conforme os resultados registrados acima.
+  armazenados. A Fase 2 adiciona biblioteca e retenção manual, sem expiração.
+- A homologação visual e de hardware permanece pendente. Formatação e auditoria
+  foram aprovadas na validação automatizada da Fase 2 registrada acima.
