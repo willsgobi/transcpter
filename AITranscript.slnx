@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AITranscript.Application/AITranscript.Application.csproj" />
+    <Project Path="src/AITranscript.Desktop/AITranscript.Desktop.csproj" />
+    <Project Path="src/AITranscript.Domain/AITranscript.Domain.csproj" />
+    <Project Path="src/AITranscript.Infrastructure/AITranscript.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AITranscript.Tests/AITranscript.Tests.csproj" />
+  </Folder>
+</Solution>
